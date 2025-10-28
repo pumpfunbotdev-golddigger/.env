@@ -1,0 +1,101 @@
+[mode]
+is_dev_mode = false
+buy_tx_counter = 20
+
+[wallet_config]
+private_key = ""
+
+[target_config]
+target_wallets = [
+    ""
+]
+
+[relayer_config]
+confirm_service = "JITO" # JITO / ZERO_SLOT / NOZOMI
+jito_api_key = ""
+nozomi_api_key = ""
+zero_slot_key = ""
+
+[connection_config]
+rpc_endpoint = ""
+grpc_endpoint = ""
+grpc_token = ""
+
+[slippage_config]
+slippage_percent = 50
+
+[fee_config]
+cu = 1000000
+priority_fee_micro_lamport =700000
+third_party_fee = 0.0001
+
+[buy_setting]
+buy_amount_sol = 0.0001
+half_copy_mode_pcnt_buy = false                     # Enable half-copy mode's target buy amount's percent buy.  true / false
+copy_mode_pcnt_buy = false                          # Enable copy mode's target buy amount percent buy.    true / false
+buy_amount_percent = 50                            # 10% of target buy amount
+one_time_copy = false                              # Copy target buy for only one time.     true / false
+
+[sell_setting]
+copy_mode_sell_amount_percent = 20                 # 10% of target sell amount in copy mode
+copy_mode_take_profit = 500
+
+take_profit_1 = 600
+take_profit_1_sell_percentage = 100
+take_profit_2 = 2500
+take_profit_2_sell_percentage = 25
+take_profit_3 = 3000
+take_profit_3_sell_percentage = 20
+take_profit_4 = 3500
+take_profit_4_sell_percentage = 10
+take_profit_5 = 4000
+take_profit_5_sell_percentage = 10
+
+stop_loss = 75
+
+trailing_1 = 160                        #   103% from buy point price
+trailing_1_stop = 20                     #   2% down from max price , 1.03 * 0.98 = 1.0094 times from buying point price
+trailing_1_sell_percentage = 100         #   Sell 5% token after price reached to TS1
+
+trailing_2 = 200                         #   105% from buy point price
+trailing_2_stop = 20                     #   3% down from max price , 1.05 * 0.97 = 1.0185 times from buying point price
+trailing_2_sell_percentage = 100         #   Sell 10% token after price reached to TS2
+
+trailing_3 = 240                         #   107% from buy point price
+trailing_3_stop = 20                     #   4% down from max price , 1.07 * 0.96 = 1.0272 times from buying point price
+trailing_3_sell_percentage = 100         #   Sell 15% token after price reached to TS3
+
+trailing_4 = 280                         #   109% from buy point price
+trailing_4_stop = 20                     #   5% down from max price , 1.09 * 0.95 = 1.0355 times from buying point price
+trailing_4_sell_percentage = 100         #   Sell 25% token after price reached to TS4
+
+trailing_5 = 320                         #   111% from buy point price
+trailing_5_stop = 20                     #   6% down from max price , 1.11 * 0.94 = 1.0434 times from buying point price
+trailing_5_sell_percentage = 100         #   Sell 45% token after price reached to TS5
+
+[filter_setting]
+token_black_list_filter = false                #   enable token creator and token address blacklist filter   true / false
+holder_black_list_filter = false              #   enable token holder blacklist filter true/false
+
+wallet_blacklist_path = "/app/src/assets/blacklist"
+rug_token_blacklist_path = "/app/src/assets/blacklist"
+
+rug_detect = true                       #   Enable rug detect         true / false
+bundle_tx_limit = 3                     # If there are 3 txs which includes buy + sell txs simultaneously, we will detect that token to rug
+
+volume_filter = false                    #   Enable volume filter (token min volume filter before buy)  true / false
+min_volume_limit_sol = 20                    #  We will buy token when token volume reaches at least 10 SOL
+
+market_cap_filter = false                #   Enable market cap filter (token min market cap filter before buy) true / false.
+min_market_cap_limit_sol = 50                #  We will buy token when token market cap reaches this value. Here initial mc of Pump.fun bondingcurve is 30 SOL
+
+max_token_holder_filter = true          #   Enable max token holder limit    true / false
+max_token_holder_limit = 100      #    Max token holder limit.
+
+[monitor_setting]
+stop_no_activity_token_monitoring = false    #  Enable last activity time based token monitoring    true / false
+no_activity_time = 20                   # Stop motoken data monitoring if there isn't any activity in the last 60 seconds. If we have token balance, sell it.
+
+[shut_down_setting]
+auto_shut_down = false                # Enable time based shut down    true / false
+shut_down_time = "05:04:00"     
